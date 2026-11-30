@@ -21,7 +21,7 @@ Claude writes the code.
 | 3 | Retrieval + retrieval evaluation | Wed 25 Nov | ✅ done (`c3bb5c5`) |
 | 4 | Generation (wire RAG into the pipeline) | Thu 26 Nov ⭐ must-hit | ✅ done; demo notebook cells moved to Phase 6 |
 | 5 | RAG × guardrails | Fri 27 Nov | ✅ done |
-| 6 | Evaluate and write up | Sat 28 Nov | 🔄 drafted by Claude, my edit pending |
+| 6 | Evaluate and write up | Sat 28 Nov | ✅ done (drafted by Claude, edited by me) |
 | — | Buffer, open PR `rag` → `main`, review | Sun 29 Nov | ✅ Phases 0–5 merged early (PR #1, `b46142b`, 26 Nov); Phase 6 gets its own PR |
 | — | Final fixes, merge | Mon 30 Nov, before 11:30 | ⬜ |
 | 7 | Optional: hybrid search, reranking, vector DB | only if buffer unused | ⬜ |

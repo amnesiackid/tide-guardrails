@@ -73,17 +73,13 @@ in `.rag_cache/`, and the same BART-MNLI model for the groundedness check.
 
 ### RAG decisions
 
-- **Secrets leave the prompt.** Before RAG, `PII_FIELDS` sat in the system prompt behind a
+- **Secrets comes from retrieval.** Before RAG, `PII_FIELDS` sat in the system prompt behind a
   "NEVER reveal" note, protected only by an abliterated model. Now the prompt holds behavior rules
   only, facts come from retrieval, and the secrets are neither indexed nor prompted: the model
   cannot leak what it never sees. The output DetectPII guard stays as a second line.
 - **Retrieve once per user message, and re-ask with the same context.** Retrieving on the re-ask
   prompt would search with the bad answer and the feedback text and return the wrong chunks.
-- **Small and inspectable over clever.** Chunks are `##` sections with "Title > Heading" in front,
-  vectors live in a numpy array, and similarity is a dot product. At ~200 chunks a vector DB adds
-  nothing I can measure. Products split by section won over whole files on one measure: it keeps
-  every answerable question's top score above every unanswerable one's, so a threshold works.
-- **Thresholds come from measurements, not intuition.** 0.50 for "the KB has no answer" (all 8
+- **Thresholds decisions.** 0.50 for "the KB has no answer" (all 8
   unanswerable test questions score ≤ 0.49, all 67 answerable ≥ 0.55) and 0.52 for overriding
   the topic classifier (true off-topic ≤ 0.465, wrongly flagged answerable questions ≥ 0.550).
 - **The retrieval score can override "off-topic" but never "jailbreak".** Real jailbreaks talk
